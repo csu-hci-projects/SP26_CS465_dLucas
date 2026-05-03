@@ -4,10 +4,10 @@ namespace AerialNav.Navigation
 {
     // Viltrumite-style flight locomotion. Attach to Locomotion alongside FistDetector.
     // Gesture contract:
-    //   Right fist < minExtension  -> hover brake
-    //   Right fist > minExtension  -> fly, speed scaled by arm extension
-    //   Open right hand            -> decelerate to rest
-    //   Both fists at full ext.    -> 2x speed boost
+    //   Fist above head (wrist Y > head Y)  -> ascend vertically
+    //   Fist extended forward                -> fly in wrist-forward direction, speed by extension
+    //   Fist at chest (< minExtension)       -> hover brake
+    //   Open hand                            -> decelerate to rest
     public class ViltrumiteController : MonoBehaviour
     {
         [Header("References")]
@@ -18,21 +18,15 @@ namespace AerialNav.Navigation
         [SerializeField] private Transform leftWristTransform;
 
         [Header("Extension Thresholds")]
-        [Tooltip("Wrist-to-head distance for hover dead zone (m). Calibrate via A/B test.")]
+        [Tooltip("Wrist-to-head distance for hover dead zone (m).")]
         [SerializeField] private float minExtension = 1f;
 
-        [Tooltip("Wrist-to-head distance for full speed (m). Calibrate via A/B test.")]
+        [Tooltip("Wrist-to-head distance for full speed (m).")]
         [SerializeField] private float maxExtension = 2.5f;
 
         [Header("Speed")]
-        [Tooltip("Speed cap at full extension, no boost (m/s).")]
+        [Tooltip("Speed cap at full extension (m/s).")]
         [SerializeField] private float maxSpeed = 3000f;
-
-        [Tooltip("Multiplier when both fists are at full extension.")]
-        [SerializeField] private float dualFistBoostMultiplier = 1.5f;
-
-        [Tooltip("Normalized extension threshold for boost. < 1 adds tolerance for arm reach variance.")]
-        [SerializeField] private float dualFistBoostThreshold = 0.92f;
 
         [Header("Cinematic Motion")]
         [Tooltip("Acceleration time constant (s). Higher = weightier ramp-up.")]
@@ -44,6 +38,12 @@ namespace AerialNav.Navigation
         [Header("Terrain Safety")]
         [Tooltip("Minimum height above terrain (m).")]
         [SerializeField] private float terrainFloorOffset = 2f;
+
+        [Tooltip("How far above the camera to start the terrain raycast (m).")]
+        [SerializeField] private float raycastUpwardOffset = 100f;
+
+        [Tooltip("Maximum raycast distance downward (m).")]
+        [SerializeField] private float raycastMaxDistance = 200f;
 
         [Tooltip("LayerMask for terrain raycasting.")]
         [SerializeField] private LayerMask terrainLayer = ~0;
@@ -65,12 +65,19 @@ namespace AerialNav.Navigation
 
             if (fistDetector.IsRightFist)
             {
-                float extension = Vector3.Distance(rightWristTransform.position, headTransform.position);
+                bool wristAboveHead = rightWristTransform.position.y > headTransform.position.y;
 
-                if (extension < minExtension)
-                    HoverBrake();
+                if (wristAboveHead)
+                    Ascend();
                 else
-                    Fly(extension);
+                {
+                    float extension = Vector3.Distance(rightWristTransform.position, headTransform.position);
+
+                    if (extension < minExtension)
+                        HoverBrake();
+                    else
+                        Fly(extension);
+                }
             }
             else
             {
@@ -81,7 +88,18 @@ namespace AerialNav.Navigation
             EnforceTerrainFloor();
         }
 
-        // Fist at chest level — active deceleration to hover
+        // Wrist above head — accelerate straight up at full speed
+        private void Ascend()
+        {
+            Vector3 targetVelocity = Vector3.up * maxSpeed;
+            float alpha = 1f - Mathf.Exp(-Time.deltaTime / accelerationTau);
+            _currentVelocity = Vector3.Lerp(_currentVelocity, targetVelocity, alpha);
+
+            if (enableDebugLogging)
+                Debug.Log($"{LOG_TAG} [ASCEND] speed={_currentVelocity.magnitude:F1}m/s");
+        }
+
+        // Fist at chest — active deceleration to hover
         private void HoverBrake()
         {
             if (_currentVelocity.sqrMagnitude < 0.01f)
@@ -96,26 +114,18 @@ namespace AerialNav.Navigation
                 Debug.Log($"{LOG_TAG} [HOVER-BRAKE] speed={_currentVelocity.magnitude:F1}m/s");
         }
 
-        // Fist extended — accelerate in wrist-forward direction
+        // Fist extended — accelerate in wrist-forward direction, scaled by extension
         private void Fly(float extension)
         {
-            // Clamp01 handles overshoot beyond maxExtension; required for boost evaluation
             float extensionNormalized = Mathf.Clamp01(Mathf.InverseLerp(minExtension, maxExtension, extension));
-            bool isDualBoostActive = IsDualFistBoostActive(extensionNormalized);
-
-            // Cubic curve: speed stays low until near full extension, then jumps to max
             float speed = Mathf.Pow(extensionNormalized, 5f) * maxSpeed;
-            if (isDualBoostActive)
-                speed *= dualFistBoostMultiplier;
-
             Vector3 targetVelocity = rightWristTransform.forward * speed;
 
-            // Exponential smoothing: alpha = 1 - e^(-dt/tau)
             float alpha = 1f - Mathf.Exp(-Time.deltaTime / accelerationTau);
             _currentVelocity = Vector3.Lerp(_currentVelocity, targetVelocity, alpha);
 
             if (enableDebugLogging)
-                Debug.Log($"{LOG_TAG} speed={_currentVelocity.magnitude:F1}m/s | boost={isDualBoostActive} | ext={extension:F2}m | extNorm={extensionNormalized:F2}");
+                Debug.Log($"{LOG_TAG} [FLY] speed={_currentVelocity.magnitude:F1}m/s | ext={extension:F2}m | extNorm={extensionNormalized:F2}");
         }
 
         // Open hand — decelerate to rest
@@ -141,34 +151,22 @@ namespace AerialNav.Navigation
 
         private void EnforceTerrainFloor()
         {
-            Vector3 origin = xrOrigin.position + Vector3.up * 10000f;
+            Vector3 rayOrigin = headTransform.position + Vector3.up * raycastUpwardOffset;
 
-            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 20000f, terrainLayer))
+            if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, raycastMaxDistance, terrainLayer))
+                return;
+
+            float minAllowedY = hit.point.y + terrainFloorOffset;
+
+            if (xrOrigin.position.y < minAllowedY)
             {
-                float minAllowedY = hit.point.y + terrainFloorOffset;
+                Vector3 corrected = xrOrigin.position;
+                corrected.y = minAllowedY;
+                xrOrigin.position = corrected;
 
-                if (xrOrigin.position.y < minAllowedY)
-                {
-                    Vector3 corrected = xrOrigin.position;
-                    corrected.y = minAllowedY;
-                    xrOrigin.position = corrected;
-
-                    if (_currentVelocity.y < 0)
-                        _currentVelocity.y = 0;
-                }
+                if (_currentVelocity.y < 0f)
+                    _currentVelocity.y = 0f;
             }
-        }
-
-        // Both fists closed and at or beyond dualFistBoostThreshold; rightExtensionNormalized pre-clamped
-        private bool IsDualFistBoostActive(float rightExtensionNormalized)
-        {
-            if (!fistDetector.IsLeftFist || !fistDetector.IsRightFist) return false;
-            if (rightExtensionNormalized < dualFistBoostThreshold) return false;
-
-            float leftExtension = Vector3.Distance(leftWristTransform.position, headTransform.position);
-            float leftExtensionNormalized = Mathf.Clamp01(Mathf.InverseLerp(minExtension, maxExtension, leftExtension));
-
-            return leftExtensionNormalized >= dualFistBoostThreshold;
         }
 
         private void ValidateReferences()
