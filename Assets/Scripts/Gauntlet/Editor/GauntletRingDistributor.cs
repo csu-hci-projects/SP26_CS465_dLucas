@@ -31,7 +31,7 @@ namespace AerialNav.Gauntlet.Editor
 
         // ── Course Variation ──────────────────────────────────────────────────
         // Change seed to generate a new course layout; redistribute to lock it in.
-        private const int    Seed              = 42;
+        private const int    Seed              = 22;
         private const double LateralAmplitude  = 0.0090; // degrees lat/lon ≈ 1000m
         private const double VerticalAmplitude = 500.0;  // meters above/below base height
         private const double MinHeight         = 1900.0; // floor — never below this
