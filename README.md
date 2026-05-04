@@ -101,6 +101,7 @@ This repository contains the source code and documentation for a capstone resear
 - [Overleaf](https://www.overleaf.com/read/kcccfsqhmnkw#d56e0b)
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 - [VISION.md](VISION.md)
+- [Checkpoint 2](https://youtu.be/DDaFD9ownrk)
 
 ## References
 
