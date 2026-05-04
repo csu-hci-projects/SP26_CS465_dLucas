@@ -26,7 +26,7 @@ namespace AerialNav.Navigation
 
         [Header("Speed")]
         [Tooltip("Speed cap at full extension (m/s).")]
-        [SerializeField] private float maxSpeed = 3000f;
+        [SerializeField] private float maxSpeed = 2000f;
 
         [Header("Cinematic Motion")]
         [Tooltip("Acceleration time constant (s). Higher = weightier ramp-up.")]
