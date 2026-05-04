@@ -147,9 +147,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17388429}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13034949, y: -0.6938202, z: 0.6971041, w: 0.12517352}
-  m_LocalPosition: {x: -8451.7, y: 107.93773, z: -35036.29}
-  m_LocalScale: {x: 19.99996, y: 19.999996, z: 19.999996}
+  m_LocalRotation: {x: 0.011184568, y: -0.6547334, z: 0.7557283, w: 0.00859256}
+  m_LocalPosition: {x: -8825.752, y: 483.084, z: -35478.652}
+  m_LocalScale: {x: 20.000002, y: 20.000002, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -170,24 +170,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -16.821054347201855
-      y: 9.422594894182424
-      z: 5.316507334168962
+      x: -19.201336273095585
+      y: 5.580663665496102
+      z: 0.4061451785034344
       w: 0
     c1:
-      x: -10.004130663008187
-      y: -9.804599310024413
-      z: -14.275399058009869
+      x: -3.319911304743939
+      y: -10.194037254603767
+      z: -16.883715128287598
       w: 0
     c2:
-      x: 4.119262587324657
-      y: 14.665744817050303
-      z: -12.959452966820415
+      x: 4.504103058347928
+      y: 16.276910167261363
+      z: -10.71332270767135
       w: 0
     c3:
-      x: -1276917.9883152323
-      y: -4705218.48372819
-      z: 4101300.3980729263
+      x: -1277428.1840113765
+      y: -4705674.088741581
+      z: 4101208.4244384584
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &17388432
@@ -204,8 +204,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &17388434
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -388,9 +389,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 271465103}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15298408, y: -0.6715938, z: 0.7114131, w: 0.13946007}
-  m_LocalPosition: {x: -12225.438, y: 149.7036, z: -50621.73}
-  m_LocalScale: {x: 20.000046, y: 20.000008, z: 20.000004}
+  m_LocalRotation: {x: -0.11354156, y: 0.7563815, z: -0.6306826, w: -0.13128151}
+  m_LocalPosition: {x: -12558.383, y: 95.84353, z: -50677.21}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -411,24 +412,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -16.256872016883154
-      y: 9.94930140906798
-      z: 6.060306691052815
+      x: -16.96576879344189
+      y: 9.275135260821246
+      z: 5.112203050485995
       w: 0
     c1:
-      x: -10.65717640077559
-      y: -8.498820488076955
-      z: -14.635401381843133
+      x: -10.350123437137178
+      y: -12.474804822981403
+      z: -11.715554487041347
       w: 0
     c2:
-      x: 4.705316101719195
-      y: 15.125542540427064
-      z: -12.209755934600198
+      x: 2.2444800906799514
+      y: 12.583764122481115
+      z: -15.382172433420234
       w: 0
     c3:
-      x: -1283208.1676788004
-      y: -4714055.490024298
-      z: 4089489.818403514
+      x: -1283528.38581271
+      y: -4713964.190964379
+      z: 4089412.644906241
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &271465106
@@ -445,8 +446,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &271465108
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -532,9 +534,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 310244403}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.050403118, y: -0.6614961, z: 0.747044, w: 0.04251671}
-  m_LocalPosition: {x: -5289.11, y: 388.56827, z: -20602.607}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalRotation: {x: -0.16134308, y: 0.71672606, z: -0.6567476, w: -0.17016102}
+  m_LocalPosition: {x: -4620.0396, y: 442.8001, z: -20725.818}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -555,24 +557,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.685096021934108
-      y: 6.858282687126559
-      z: 1.9573380266514444
+      x: -15.613263905943112
+      y: 10.472169197053908
+      z: 6.823473287068487
       w: 0
     c1:
-      x: -5.366632553521946
-      y: -9.904802452669102
-      z: -16.525560763995397
+      x: -12.120743269525383
+      y: -10.01955842466288
+      z: -12.357026023881483
       w: 0
     c2:
-      x: 4.6974957309253975
-      y: 15.964299232807939
-      z: -11.093903540289585
+      x: 3.0518321242608613
+      y: 13.781949918031136
+      z: -14.168424352797365
       w: 0
     c3:
-      x: -1271476.5875252408
-      y: -4697182.232910947
-      z: 4112445.878190696
+      x: -1270862.1459699478
+      y: -4697473.504081795
+      z: 4112387.570463578
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &310244406
@@ -589,8 +591,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &310244408
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -813,9 +816,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 350801023}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04653423, y: -0.6512755, z: 0.756455, w: 0.03808605}
-  m_LocalPosition: {x: -6479.378, y: 532.42285, z: -25035.846}
-  m_LocalScale: {x: 19.99996, y: 19.999958, z: 20.000002}
+  m_LocalRotation: {x: 0.16349326, y: -0.65802103, z: 0.72075963, w: 0.14416616}
+  m_LocalPosition: {x: -5991.5615, y: 504.57352, z: -25632.598}
+  m_LocalScale: {x: 20.000002, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -836,24 +839,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.753079427919683
-      y: 6.718429316301085
-      z: 1.7841291547114242
+      x: -16.00657891053304
+      y: 10.161425558457537
+      z: 6.366706183496518
       w: 0
     c1:
-      x: -5.018826180278603
-      y: -9.534506593234704
-      z: -16.849419021625923
+      x: -10.854403823292833
+      y: -7.765118030017465
+      z: -14.89580171089601
       w: 0
     c2:
-      x: 4.8095621200767
-      y: 16.24670418312383
-      z: -10.626041541589682
+      x: 5.0962164371163015
+      y: 15.376878387708462
+      z: -11.729459932452814
       w: 0
     c3:
-      x: -1273404.7110733085
-      y: -4699762.276741392
-      z: 4109172.233847479
+      x: -1273029.2123430043
+      y: -4700243.59082523
+      z: 4108700.8626758438
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &350801026
@@ -870,8 +873,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &350801028
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1085,9 +1089,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 431457104}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.07925184, y: 0.7299651, z: -0.67384434, w: -0.082486466}
-  m_LocalPosition: {x: -13441.266, y: -27.969078, z: -53369.64}
-  m_LocalScale: {x: 20.000088, y: 20.000044, z: 20.000044}
+  m_LocalRotation: {x: 0.16179597, y: -0.6504488, z: 0.7289035, w: 0.13942099}
+  m_LocalPosition: {x: -13110.419, y: 388.25403, z: -52189.637}
+  m_LocalScale: {x: 20.000002, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -1108,24 +1112,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.01839683649078
-      y: 7.989345177768332
-      z: 3.3928229911535985
+      x: -16.107979512918835
+      y: 10.076905144431402
+      z: 6.244123566463819
       w: 0
     c1:
-      x: -7.98081384708066
-      y: -12.17530595950024
-      z: -13.713871970482263
+      x: -10.592503320300137
+      y: -7.504554358426417
+      z: -15.21448638410278
       w: 0
     c2:
-      x: 3.4127938891603775
-      y: 13.708911415308577
-      z: -14.156989337068843
+      x: 5.322777004627033
+      y: 15.560773306916946
+      z: -11.381143453433426
       w: 0
     c3:
-      x: -1284812.1344083867
-      y: -4715334.613555456
-      z: 4087287.104807981
+      x: -1284375.21365107
+      y: -4714984.855172309
+      z: 4088454.1008421467
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &431457107
@@ -1142,8 +1146,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &431457109
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1326,7 +1331,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 578724359}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6989347, y: 0.072019525, z: -0.06817064, w: 0.708277}
+  m_LocalRotation: {x: 0.67034274, y: 0.08420132, z: -0.073900014, w: 0.73354584}
   m_LocalPosition: {x: -15527.353, y: -72.353264, z: -63161}
   m_LocalScale: {x: 20, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
@@ -1349,19 +1354,19 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: 18.246855430065196
-      y: -7.641048032235066
-      z: -2.943917823402791
+      x: 18.054850325916693
+      y: -7.935812605337105
+      z: -3.323441112891619
       w: 0
     c1:
-      x: 7.073451685307341
-      y: 11.085718014114695
-      z: 15.068949103347286
+      x: 7.203737130670342
+      y: 9.719693372270264
+      z: 15.925885677802887
       w: 0
     c2:
-      x: 4.125356112547258
-      y: 14.789229787319485
-      z: -12.816403901614818
+      x: 4.704101302552487
+      y: 15.574033682961954
+      z: -11.632755849995508
       w: 0
     c3:
       x: -1288474.994700433
@@ -1383,8 +1388,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &578724364
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1470,9 +1476,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 590764200}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.057525467, y: -0.70260626, z: 0.7071411, w: 0.054651465}
-  m_LocalPosition: {x: -9799.596, y: 76.02198, z: -40114.87}
-  m_LocalScale: {x: 20.000046, y: 20.000046, z: 20.000046}
+  m_LocalRotation: {x: -0.21922377, y: 0.6896297, z: -0.65276206, w: -0.224173}
+  m_LocalPosition: {x: -9415.436, y: 422.22748, z: -41092.504}
+  m_LocalScale: {x: 20.000006, y: 20.000004, z: 20.000004}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -1493,24 +1499,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.518345494125864
-      y: 7.177751039072374
-      z: 2.356398980530005
+      x: -13.459838713894623
+      y: 11.80242831571212
+      z: 8.918277178044391
       w: 0
     c1:
-      x: -6.369871355296395
-      y: -11.481198075867102
-      z: -15.086703769387281
+      x: -14.410172458716483
+      y: -7.735546399511097
+      z: -11.511228340579375
       w: 0
     c2:
-      x: 4.061706082180884
-      y: 14.719502205311642
-      z: -12.916679097529565
+      x: 3.343631034236238
+      y: 14.172651986747116
+      z: -13.709712128627947
       w: 0
     c3:
-      x: -1279072.8054382661
-      y: -4708033.9110015975
-      z: 4097422.258209853
+      x: -1278935.8002916211
+      y: -4709001.782407343
+      z: 4096904.901736881
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &590764203
@@ -1527,8 +1533,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &590764205
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1681,9 +1688,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 635490978}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06911483, y: -0.7033571, z: 0.70436734, w: 0.06617071}
-  m_LocalPosition: {x: -2691.9456, y: 201.85146, z: -9818.155}
-  m_LocalScale: {x: 20.000006, y: 20.000004, z: 20.000004}
+  m_LocalRotation: {x: -0.0029415134, y: -0.6878302, z: 0.725857, w: -0.0035545393}
+  m_LocalPosition: {x: -2467.1377, y: 394.15427, z: -10336.2}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -1704,24 +1711,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.296702621864238
-      y: 7.560429927400703
-      z: 2.840910474867755
+      x: -19.336688096349537
+      y: 5.10578544690262
+      z: -0.1536363998803852
       w: 0
     c1:
-      x: -6.993921689682913
-      y: -11.31320241901287
-      z: -14.936420198103757
+      x: -2.9901520364100063
+      y: -11.801799963954435
+      z: -15.867469566727618
       w: 0
     c2:
-      x: 4.039297330623774
-      y: 14.657813976123881
-      z: -12.993563963252534
+      x: 4.141452615946845
+      y: 15.31824025355975
+      z: -12.17374056871556
       w: 0
     c3:
-      x: -1267106.474901645
-      y: -4690947.999310336
-      z: 4120515.6353627346
+      x: -1267015.1148924734
+      y: -4691472.8896830445
+      z: 4120247.2458473872
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &635490981
@@ -1738,8 +1745,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &635490983
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1825,9 +1833,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 685525960}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.1269951, y: 0.7042771, z: -0.6870914, w: -0.12558442}
-  m_LocalPosition: {x: -14307.11, y: -75.73623, z: -58585.69}
-  m_LocalScale: {x: 20.000048, y: 20.000017, z: 20.00002}
+  m_LocalRotation: {x: -0.026634825, y: 0.7263792, z: -0.68626696, w: -0.026486324}
+  m_LocalPosition: {x: -14711.465, y: 68.20139, z: -58111.406}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -1848,24 +1856,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -16.86433297757253
-      y: 9.379180837619181
-      z: 5.2561519530418135
+      x: -18.993122582069937
+      y: 6.1668955951022415
+      z: 1.109397162417279
       w: 0
     c1:
-      x: -10.048546316501753
-      y: -10.272221271353203
-      z: -13.910747827540998
+      x: -5.043685727779794
+      y: -12.945751486611632
+      z: -14.386409739938326
       w: 0
     c2:
-      x: 3.8239439551005168
-      y: 14.370574941190316
-      z: -13.374035455450514
+      x: 3.7178746700117693
+      y: 13.941912456364875
+      z: -13.849206525217948
       w: 0
     c3:
-      x: -1286521.6465677405
-      y: -4718350.200439233
-      z: 4083294.241365887
+      x: -1286860.2355034817
+      y: -4718052.657030543
+      z: 4083748.105284234
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &685525963
@@ -1882,8 +1890,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &685525965
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2164,9 +2173,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 741816404}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.10369466, y: -0.69910043, z: 0.7004072, w: 0.0996782}
-  m_LocalPosition: {x: -3688.2498, y: 190.22105, z: -15428.565}
-  m_LocalScale: {x: 20.00003, y: 20.000015, z: 20.000015}
+  m_LocalRotation: {x: 0.047972564, y: 0.71492445, z: -0.695849, w: 0.04874281}
+  m_LocalPosition: {x: -4298.1006, y: 377.07556, z: -14622.886}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -2187,24 +2196,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -17.52713405218772
-      y: 8.643141616290201
-      z: 4.254044768487384
+      x: -19.5952301418126
+      y: 3.430870961461813
+      z: -2.0630413200544275
       w: 0
     c1:
-      x: -8.731199715858578
-      y: -10.521304635408738
-      z: -14.596880190406251
+      x: -0.8246981092315449
+      y: -13.54482517564964
+      z: -14.692093554054773
       w: 0
     c2:
-      x: 4.070233858086983
-      y: 14.649197120776513
-      z: -12.993645795430128
+      x: 3.917510115931963
+      y: 14.309676388625066
+      z: -13.412170098852076
       w: 0
     c3:
-      x: -1269015.8491134585
-      y: -4694203.814956879
-      z: 4116246.7462754
+      x: -1269505.2404459617
+      y: -4693676.135352115
+      z: 4116980.232989074
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &741816407
@@ -2221,8 +2230,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &741816409
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2308,9 +2318,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 751327204}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00125651, y: -0.6942016, z: 0.7197767, w: -0.0020314956}
-  m_LocalPosition: {x: -8463.587, y: 200.00166, z: -32491.979}
-  m_LocalScale: {x: 20.000046, y: 20, z: 20}
+  m_LocalRotation: {x: -0.090797216, y: 0.74146765, z: -0.65747494, w: -0.09853119}
+  m_LocalPosition: {x: -8235.543, y: 217.33232, z: -33340.62}
+  m_LocalScale: {x: 20, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -2331,24 +2341,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -19.321729252632643
-      y: 5.163840569740068
-      z: -0.08567322782885628
+      x: -17.6985699832815
+      y: 8.427469045260132
+      z: 3.967165940411883
       w: 0
     c1:
-      x: -3.1501190115449282
-      y: -12.04658148518519
-      z: -15.651091134000303
+      x: -8.812666941965404
+      y: -12.391903675725997
+      z: -12.99144462467
       w: 0
     c2:
-      x: 4.092580948507871
-      y: 15.106778157156677
-      z: -12.451347791321334
+      x: 3.016212735177793
+      y: 13.244564589538399
+      z: -14.679372625710577
       w: 0
     c3:
-      x: -1276516.9771507443
-      y: -4703684.95216763
-      z: 4103292.784636761
+      x: -1276443.8691954727
+      y: -4704289.997535657
+      z: 4102659.480643713
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &751327207
@@ -2365,8 +2375,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &751327209
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2452,9 +2463,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 801306324}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.118524104, y: -0.6973208, z: 0.697601, w: 0.114230245}
-  m_LocalPosition: {x: -1838.5735, y: 205.50574, z: -7332.1455}
-  m_LocalScale: {x: 20.000036, y: 20.000011, z: 20.000011}
+  m_LocalRotation: {x: 0.06431695, y: -0.69799316, z: 0.71063966, w: 0.060499996}
+  m_LocalPosition: {x: -1881.2211, y: 455.1238, z: -7055.293}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -2475,24 +2486,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -17.141811448589692
-      y: 9.087831879743192
-      z: 4.855007023061189
+      x: -18.399352382628976
+      y: 7.388378227720702
+      z: 2.6221827220200407
       w: 0
     c1:
-      x: -9.466308004619375
-      y: -10.170296534566576
-      z: -14.3859151672026
+      x: -6.654222760800851
+      y: -11.180178118130483
+      z: -15.18963495810303
       w: 0
     c2:
-      x: 4.067988077712171
-      y: 14.627954310773049
-      z: -13.01825255962227
+      x: 4.145513273614306
+      y: 14.846396878706377
+      z: -12.743598012795966
       w: 0
     c3:
-      x: -1265862.4113149394
-      y: -4689611.41867761
-      z: 4122406.233099801
+      x: -1265906.0649789113
+      y: -4689609.50499186
+      z: 4122778.880416005
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &801306327
@@ -2509,8 +2520,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &801306329
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2685,9 +2697,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 939930307}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0720194, y: -0.6989347, z: 0.70827705, w: 0.06817081}
-  m_LocalPosition: {x: -14952.613, y: -32.473133, z: -60304.62}
-  m_LocalScale: {x: 20.000092, y: 20.000046, z: 20.000046}
+  m_LocalRotation: {x: 0.084201306, y: -0.6703427, z: 0.73354596, w: 0.07390002}
+  m_LocalPosition: {x: -14877.013, y: 193.18062, z: -60307.543}
+  m_LocalScale: {x: 20.000002, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -2708,24 +2720,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.246940770692696
-      y: 7.641077504472932
-      z: 2.943937078158359
+      x: -18.05485275959792
+      y: 7.935812947269076
+      z: 3.323441403587563
       w: 0
     c1:
-      x: -7.073467539721616
-      y: -11.085739371584607
-      z: -15.06898406572156
+      x: -7.203735733761182
+      y: -9.719688120738411
+      z: -15.925887995897634
       w: 0
     c2:
-      x: 4.125357722745828
-      y: 14.789264604482218
-      z: -12.816431449452354
+      x: 4.704101480124554
+      y: 15.574034432434336
+      z: -11.632752300896232
       w: 0
     c3:
-      x: -1287444.4301222744
-      y: -4719293.519086666
-      z: 4082016.788650851
+      x: -1287416.5316276774
+      y: -4719480.515620734
+      z: 4082161.3485751124
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &939930310
@@ -2742,8 +2754,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &939930312
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2829,9 +2842,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 975343328}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.050691914, y: -0.7050989, z: 0.7056415, w: 0.048331097}
-  m_LocalPosition: {x: -1513.6498, y: 207.82957, z: -5028.995}
-  m_LocalScale: {x: 20.000015, y: 20.000008, z: 20.000008}
+  m_LocalRotation: {x: 0.024184488, y: -0.6862013, z: 0.7266965, w: 0.021332413}
+  m_LocalPosition: {x: -1784.006, y: 541.96606, z: -5546.547}
+  m_LocalScale: {x: 19.999998, y: 19.999998, z: 19.999998}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -2852,24 +2865,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.63555488078224
-      y: 6.9564695580263844
-      z: 2.079479680341108
+      x: -19.043973004169974
+      y: 6.035233331123621
+      z: 0.9502398948391567
       w: 0
     c1:
-      x: -6.04596087752543
-      y: -11.696111052580637
-      z: -15.054821433554128
+      x: -4.385884473681273
+      y: -11.339158452717944
+      z: -15.880410973673076
       w: 0
     c2:
-      x: 4.0203260213067695
-      y: 14.65635901619554
-      z: -13.001093190728117
+      x: 4.2533542186152316
+      y: 15.329691308053356
+      z: -12.120622816376398
       w: 0
     c3:
-      x: -1265159.2787088405
-      y: -4688251.18563357
-      z: 4124157.076651051
+      x: -1265573.973159299
+      y: -4688750.922865475
+      z: 4123981.3191385632
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &975343331
@@ -2886,8 +2899,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &975343333
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3110,9 +3124,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1026210253}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.17536326, y: -0.67821854, z: 0.6941455, w: 0.1656181}
-  m_LocalPosition: {x: -7584.5703, y: 247.31734, z: -30831.865}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalRotation: {x: 0.06474053, y: -0.68381625, z: 0.7244174, w: 0.05851085}
+  m_LocalPosition: {x: -7689.496, y: 399.8913, z: -30243.047}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -3133,24 +3147,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -15.447655162545024
-      y: 10.595475830384297
-      z: 7.007555868693303
+      x: -18.413439757980218
+      y: 7.3640929015330165
+      z: 2.5914278610074892
       w: 0
     c1:
-      x: -11.925002291233398
-      y: -8.293292064286415
-      z: -13.74829537237535
+      x: -6.446253743938966
+      y: -10.597552732093877
+      z: -15.68877803091783
       w: 0
     c2:
-      x: 4.377701233718538
-      y: 14.797202375589235
-      z: -12.72314946785206
+      x: 4.403539799138748
+      y: 15.279464202127324
+      z: -12.130410998739277
       w: 0
     c3:
-      x: -1275396.5855319535
-      y: -4702905.769619918
-      z: 4104584.4820639007
+      x: -1275428.3821685337
+      y: -4702620.549519594
+      z: 4105130.9559985516
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1026210256
@@ -3167,8 +3181,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1026210258
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3259,9 +3274,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118697520}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.18091798, y: -0.68281806, z: 0.68609244, w: 0.17408441}
-  m_LocalPosition: {x: -10298.752, y: 54.823746, z: -43231.74}
-  m_LocalScale: {x: 20.000017, y: 20.00001, z: 20.00001}
+  m_LocalRotation: {x: -0.02147516, y: -0.7051056, z: 0.70844716, w: -0.02162438}
+  m_LocalPosition: {x: -11100.702, y: 568.6123, z: -43364.066}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -3282,24 +3297,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -15.198630462983743
-      y: 10.77322900290436
-      z: 7.275980482783939
+      x: -19.479879524868277
+      y: 4.435016287259598
+      z: -0.9300848798453938
       w: 0
     c1:
-      x: -12.315496386009237
-      y: -8.347318468358882
-      z: -13.366047441319662
+      x: -2.1840096325189418
+      y: -12.78543914514568
+      z: -15.223754957176892
       w: 0
     c2:
-      x: 4.163024043270658
-      y: 14.637632613857152
-      z: -12.977262544627568
+      x: 3.970456110497125
+      y: 14.726275321862591
+      z: -12.937247002076628
       w: 0
     c3:
-      x: -1280078.1777860655
-      y: -4709846.0155546665
-      z: 4095041.088135582
+      x: -1280976.451733365
+      y: -4710097.223982706
+      z: 4095274.7797550955
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1118697523
@@ -3316,8 +3331,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1118697525
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3803,9 +3819,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252621519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13528627, y: -0.6881481, z: 0.7012385, w: 0.1281188}
-  m_LocalPosition: {x: -6.9849426e-10, y: 260, z: -0.00021545216}
-  m_LocalScale: {x: 20.000046, y: 20.000011, z: 20.00001}
+  m_LocalRotation: {x: -0.10759498, y: 0.7046306, z: -0.6934137, w: -0.10534004}
+  m_LocalPosition: {x: -4.656636e-10, y: 260, z: -0.00021545216}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -3826,22 +3842,22 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -16.70506715612605
-      y: 9.53700702178706
-      z: 5.476133503406139
+      x: -17.40557076656976
+      y: 8.788989470567149
+      z: 4.449713656024366
       w: 0
     c1:
-      x: -10.136076743022334
-      y: -9.48859684528918
-      z: -14.395379987914511
+      x: -9.040847029690042
+      y: -10.66331756871134
+      z: -14.302336687743473
       w: 0
     c2:
-      x: 4.266390312118365
-      y: 14.799079253678736
-      z: -12.758745096868534
+      x: 3.9127165192959454
+      y: 14.458469749173732
+      z: -13.253052334274894
       w: 0
     c3:
-      x: -1262856.8157428612
+      x: -1262856.815742861
       y: -4685524.891043038
       z: 4128010.728066037
       w: 1
@@ -3860,8 +3876,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1252621524
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4084,9 +4101,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1278597502}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.022216178, y: -0.7045961, z: 0.7089622, w: 0.020577643}
-  m_LocalPosition: {x: -9689.046, y: 87.43034, z: -38290.523}
-  m_LocalScale: {x: 20.000046, y: 20.000046, z: 20.000046}
+  m_LocalRotation: {x: -0.051434774, y: 0.7270654, z: -0.6826374, w: -0.052312464}
+  m_LocalPosition: {x: -8881.932, y: 193.37108, z: -37490.18}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -4107,24 +4124,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -19.0622912302472
-      y: 5.986356245440719
-      z: 0.8913234694128872
+      x: -18.594435791086916
+      y: 7.035737604730803
+      z: 2.1784184424412447
       w: 0
     c1:
-      x: -4.522558753184439
-      y: -12.131433246651907
-      z: -15.243903708366775
+      x: -6.413827126866211
+      y: -12.55996461713302
+      z: -14.181332182325574
       w: 0
     c2:
-      x: 4.022110423948238
-      y: 14.730703666186203
-      z: -12.91630005520162
+      x: 3.6207620567155985
+      y: 13.883288521386376
+      z: -13.933573255041908
       w: 0
     c3:
-      x: -1278659.504962513
-      y: -4706925.264539166
-      z: 4098815.341667158
+      x: -1277765.662739761
+      y: -4706710.3426767215
+      z: 4099492.144191164
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1278597505
@@ -4141,8 +4158,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1278597507
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4274,9 +4292,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317961244}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03959896, y: -0.67357844, z: 0.73725677, w: 0.03430071}
-  m_LocalPosition: {x: -14019.351, y: 174.11127, z: -55843.066}
-  m_LocalScale: {x: 20.000088, y: 20.000046, z: 20.000046}
+  m_LocalRotation: {x: -0.044627678, y: 0.70688075, z: -0.7046361, w: -0.042614415}
+  m_LocalPosition: {x: -14298.418, y: 58.16361, z: -54782.887}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -4297,24 +4315,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.839919005103525
-      y: 6.530658154658303
-      z: 1.5529014043658318
+      x: -18.73494882474487
+      y: 6.756401749904902
+      z: 1.8310628749593831
       w: 0
     c1:
-      x: -5.0034173862639175
-      y: -10.57715249996799
-      z: -16.220094830271748
+      x: -5.749628964191159
+      y: -11.868280635147444
+      z: -15.036146887664037
       w: 0
     c2:
-      x: 4.475110531428653
-      y: 15.667683123789699
-      z: -11.597365989006516
+      x: 3.992933377610243
+      y: 14.611466604058446
+      z: -13.059921845468363
       w: 0
     c3:
-      x: -1285828.9312505522
-      y: -4716885.8099353025
-      z: 4085539.88766171
+      x: -1285896.0042762756
+      y: -4716062.307829106
+      z: 4086269.715671427
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1317961247
@@ -4331,8 +4349,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1317961249
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4555,9 +4574,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1480686069}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.057731662, y: -0.70415384, z: 0.7055485, w: 0.055097535}
-  m_LocalPosition: {x: -3237.243, y: 196.63885, z: -12629.078}
-  m_LocalScale: {x: 20.000046, y: 20, z: 20}
+  m_LocalRotation: {x: -0.22159751, y: 0.68117696, z: -0.66194844, w: -0.22071898}
+  m_LocalPosition: {x: -2450.6646, y: 297.97415, z: -12122.795}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -4578,24 +4597,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.512419960050664
-      y: 7.188554211584467
-      z: 2.3699781424207167
+      x: -13.483330495006413
+      y: 11.790621293375814
+      z: 8.898383775556491
       w: 0
     c1:
-      x: -6.40486309534227
-      y: -11.540055380456623
-      z: -15.02680517533335
+      x: -14.29511106350724
+      y: -7.3798332905081665
+      z: -11.882254015913961
       w: 0
     c2:
-      x: 4.033556869282889
-      y: 14.668061961931445
-      z: -12.98377450526481
+      x: 3.7215252842072077
+      y: 14.370781276399274
+      z: -13.402649013857033
       w: 0
     c3:
-      x: -1268107.7698560276
-      y: -4692567.671189202
-      z: 4118377.239917036
+      x: -1267282.6224550018
+      y: -4692528.712469105
+      z: 4118827.6963961977
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1480686072
@@ -4612,8 +4631,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1480686074
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4699,9 +4719,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1525068105}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.059011042, y: 0.72115415, z: -0.687712, w: -0.059216462}
-  m_LocalPosition: {x: -11763.42, y: 18.943016, z: -47889.715}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalRotation: {x: 0.17319627, y: -0.68317086, z: 0.68977445, w: 0.16580693}
+  m_LocalPosition: {x: -11049.602, y: 133.35843, z: -47807.926}
+  m_LocalScale: {x: 20.000004, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -4722,24 +4742,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.462557260985882
-      y: 7.278059761678051
-      z: 2.4827114134290444
+      x: -15.483442464919177
+      y: 10.569190368107016
+      z: 6.968169468488377
       w: 0
     c1:
-      x: -6.737145878904548
-      y: -12.195901184348022
-      z: -14.348201083340953
+      x: -11.937502898706507
+      y: -8.524986156560063
+      z: -13.594878526729094
       w: 0
     c2:
-      x: 3.70740776112003
-      y: 14.081542655442398
-      z: -13.7100437709573
+      x: 4.214163072346274
+      y: 14.683897886220139
+      z: -12.908294135841334
       w: 0
     c3:
-      x: -1282273.7626681011
-      y: -4712363.985176816
-      z: 4091479.835357422
+      x: -1281593.3095623802
+      y: -4712582.28786432
+      z: 4091616.3802041886
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1525068108
@@ -4756,8 +4776,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1525068110
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4980,9 +5001,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1605790015}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.085315965, y: 0.71266186, z: -0.6911451, w: -0.08457419}
-  m_LocalPosition: {x: -6785.9854, y: 146.60413, z: -27581.82}
-  m_LocalScale: {x: 20.000128, y: 20.000044, z: 20.000057}
+  m_LocalRotation: {x: -0.082798816, y: 0.7275459, z: -0.67563003, w: -0.08570539}
+  m_LocalPosition: {x: -7185.79, y: 243.55753, z: -28177.596}
+  m_LocalScale: {x: 20.000002, y: 20.000002, z: 20.000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -5003,24 +5024,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -17.927712184494645
-      y: 8.118958677234042
-      z: 3.561571661706403
+      x: -17.942992456259407
+      y: 8.097230509309927
+      z: 3.53326735406136
       w: 0
     c1:
-      x: -8.010947281161101
-      y: -11.392479983509732
-      z: -14.354020145496262
+      x: -8.13311955814938
+      y: -12.016330582078918
+      z: -13.764454651179578
       w: 0
     c2:
-      x: 3.7982048785157008
-      y: 14.293230021588238
-      z: -13.46400853822814
+      x: 3.44985153906298
+      y: 13.785596432225532
+      z: -14.07323377504633
       w: 0
     c3:
-      x: -1274055.4608065253
-      y: -4700998.539005804
-      z: 4106987.50702015
+      x: -1274561.5032558898
+      y: -4701339.774714578
+      z: 4106598.0570279486
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1605790018
@@ -5037,8 +5058,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1605790020
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5161,9 +5183,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738889879}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.043060735, y: -0.70328075, z: 0.70844144, w: 0.040653776}
-  m_LocalPosition: {x: -11456.99, y: 38.358074, z: -45314.805}
-  m_LocalScale: {x: 20.00005, y: 20.000002, z: 20.000002}
+  m_LocalRotation: {x: 0.00971923, y: -0.64714754, z: 0.76226884, w: 0.007201919}
+  m_LocalPosition: {x: -10987.689, y: 559.86237, z: -45215.574}
+  m_LocalScale: {x: 19.999998, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -5184,24 +5206,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.76363022322811
-      y: 6.696381062221178
-      z: 1.756878973003446
+      x: -19.217198980026314
+      y: 5.529881946647481
+      z: 0.3458719660596755
       w: 0
     c1:
-      x: -5.614021032974997
-      y: -11.747790527516294
-      z: -15.181313829476359
+      x: -3.153001843137429
+      y: -9.887856434034518
+      z: -17.09645724520216
       w: 0
     c2:
-      x: 4.0510105691420435
-      y: 14.73594874047635
-      z: -12.901210474672903
+      x: 4.556073318695048
+      y: 16.481829291850204
+      z: -10.372631376843563
       w: 0
     c3:
-      x: -1281545.863247186
-      y: -4710840.7946765395
-      z: 4093448.208173614
+      x: -1281179.0155528423
+      y: -4711283.057133769
+      z: 4093862.79631066
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1738889882
@@ -5218,8 +5240,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1738889884
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5305,9 +5328,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1769981568}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0782003, y: -0.7028932, z: 0.7029853, w: 0.075083844}
-  m_LocalPosition: {x: -920.32837, y: 209.50143, z: -2340.4385}
-  m_LocalScale: {x: 20.000046, y: 20.000017, z: 20.000017}
+  m_LocalRotation: {x: -0.110185504, y: 0.72883636, z: -0.6656846, w: -0.116278894}
+  m_LocalPosition: {x: -963.0926, y: 309.17578, z: -3087.8345}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -5328,24 +5351,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -18.110188896241567
-      y: 7.853350388486852
-      z: 3.216791953812986
+      x: -17.22638606144075
+      y: 8.994458025977895
+      z: 4.7277254449911315
       w: 0
     c1:
-      x: -7.465012422693719
-      y: -11.135363791818685
-      z: -14.841764539882021
+      x: -9.6430806005149
+      y: -11.536949593630455
+      z: -13.187486841860139
       w: 0
     c2:
-      x: 4.036861986975543
-      y: 14.639993789123244
-      z: -13.014416585096159
+      x: 3.2035378420496534
+      y: 13.638127595837787
+      z: -14.273711611560035
       w: 0
     c3:
-      x: -1264131.6279384133
-      y: -4686718.266835622
-      z: 4126200.2270994545
+      x: -1264319.1350419351
+      y: -4687249.638356965
+      z: 4125697.385254079
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &1769981571
@@ -5362,8 +5385,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &1769981573
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5669,9 +5693,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2062671473}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.11566399, y: 0.7403396, z: -0.64990574, w: -0.12705007}
-  m_LocalPosition: {x: -5525.7925, y: 168.20142, z: -22391.361}
-  m_LocalScale: {x: 20.000044, y: 20, z: 20.000006}
+  m_LocalRotation: {x: 0.06992956, y: -0.6978121, z: 0.709805, w: 0.06591653}
+  m_LocalPosition: {x: -5290.23, y: 568.505, z: -22032.217}
+  m_LocalScale: {x: 20, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -5692,24 +5716,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -17.00077454912229
-      y: 9.238651668134025
-      z: 5.061889268647698
+      x: -18.290797412889802
+      y: 7.570066926998246
+      z: 2.8532080325732028
       w: 0
     c1:
-      x: -10.16252743320991
-      y: -11.852017252641135
-      z: -12.500110084919047
+      x: -6.945312988574959
+      y: -11.07679949524861
+      z: -15.134963820006165
       w: 0
     c2:
-      x: 2.7745223760918383
-      y: 13.197631197136248
-      z: -14.769049479178745
+      x: 4.148414028786531
+      y: 14.8323496891917
+      z: -12.758998922139583
       w: 0
     c3:
-      x: -1271964.3471107727
-      y: -4698082.456709074
-      z: 4110943.90999936
+      x: -1271755.2310195253
+      y: -4698211.768001585
+      z: 4111477.0764827435
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &2062671476
@@ -5726,8 +5750,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &2062671478
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5813,9 +5838,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2121173202}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.10666449, y: 0.7195699, z: -0.67743963, w: -0.10916677}
-  m_LocalPosition: {x: -4255.805, y: 184.94519, z: -17340.19}
-  m_LocalScale: {x: 20.000011, y: 20, z: 20}
+  m_LocalRotation: {x: 0.10928171, y: -0.69537777, z: 0.7026011, w: 0.10420669}
+  m_LocalPosition: {x: -3812.9265, y: 473.04266, z: -18144.566}
+  m_LocalScale: {x: 20.000002, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1919239961}
@@ -5836,24 +5861,24 @@ MonoBehaviour:
   _detectTransformChanges: 1
   _localToGlobeFixedMatrix:
     c0:
-      x: -17.367956821509402
-      y: 8.833047458302357
-      z: 4.5090842981983235
+      x: -17.39778393940035
+      y: 8.798144944282292
+      z: 4.462041982546643
       w: 0
     c1:
-      x: -9.277124821392645
-      y: -11.255997016706115
-      z: -13.683475547564715
+      x: -8.949473432957868
+      y: -10.270677598082036
+      z: -14.64309180246062
       w: 0
     c2:
-      x: 3.505625032122226
-      y: 13.974258397776534
-      z: -13.871939818495628
+      x: 4.150191704818077
+      y: 14.734511717019755
+      z: -12.87128988289938
       w: 0
     c3:
-      x: -1269886.394793181
-      y: -4695252.843176965
-      z: 4114791.3619930255
+      x: -1269651.880960295
+      y: -4696084.56728007
+      z: 4114367.8029952426
       w: 1
   _localToGlobeFixedMatrixIsValid: 1
 --- !u!114 &2121173205
@@ -5870,8 +5895,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Gauntlet.GauntletRing
   ringDiameter: 10
   tubeRadius: 0.35
-  labelFontSize: 150
-  labelForwardOffset: 0.5
+  labelFontSize: 100
+  labelForwardOffset: 0.01
+  labelRotationOffset: {x: 270, y: 0, z: 0}
 --- !u!23 &2121173207
 MeshRenderer:
   m_ObjectHideFlags: 0
