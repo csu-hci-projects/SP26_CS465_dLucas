@@ -440,9 +440,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AerialNav.Navigation.PinchToMoveController
   pinchDetector: {fileID: 0}
   xrOrigin: {fileID: 0}
+  headTransform: {fileID: 0}
   arcToSpeedScale: 500
   maxSpeed: 4000
   minimumArcThreshold: 0.05
+  minimumRegressionSamples: 3
+  settlementFrameWindow: 5
+  settlementDisplacementThreshold: 0.005
+  decelerationTau: 0.5
+  chainWindowSeconds: 2
+  chainMultiplierGrowthFactor: 1.32
+  chainMultiplierCap: 10
+  chainMultiplierDecayRate: 0.5
+  maxResidualForFullSuppression: 0.04
+  minResidualForNoSuppression: 0.01
   terrainFloorOffset: 2
   terrainLayer:
     serializedVersion: 2
