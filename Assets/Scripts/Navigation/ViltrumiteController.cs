@@ -8,6 +8,11 @@ namespace AerialNav.Navigation
     //   Fist extended forward                           -> fly in wrist-forward direction, speed by extension
     //   Fist at chest (< minExtension)                  -> hover brake
     //   Open hand                                       -> decelerate to rest
+    //
+    // Grounded contract:
+    //   When IsContactingTerrain, only gestures whose intended direction has a positive
+    //   dot product with the surface normal are applied. All others suppress to HoverBrake.
+    //   EnforceTerrainFloor strips any residual velocity pointing into the surface.
     public class ViltrumiteController : MonoBehaviour
     {
         [Header("References")]
@@ -59,20 +64,53 @@ namespace AerialNav.Navigation
             ValidateReferences();
         }
 
+        private Vector3 GetIntendedDirection(float extension)
+        {
+            if (extension < minExtension)
+                return Vector3.zero;
+
+            if (rightWristTransform.position.y > headTransform.position.y)
+                return Vector3.up;
+
+            return rightWristTransform.forward;
+        }
+
         private void Update()
         {
             if (!ReferencesValid()) return;
+
+            bool grounded = IsContactingTerrain(out Vector3 surfaceNormal);
 
             if (fistDetector.IsRightFist)
             {
                 float extension = Vector3.Distance(rightWristTransform.position, headTransform.position);
 
-                if (extension < minExtension)
-                    HoverBrake();
-                else if (rightWristTransform.position.y > headTransform.position.y)
-                    Ascend(extension);
+                if (grounded)
+                {
+                    Vector3 intendedDirection = GetIntendedDirection(extension);
+                    bool movingAwayFromSurface = Vector3.Dot(intendedDirection, surfaceNormal) > 0f;
+
+                    if (movingAwayFromSurface)
+                    {
+                        if (rightWristTransform.position.y > headTransform.position.y)
+                            Ascend(extension);
+                        else
+                            Fly(extension);
+                    }
+                    else
+                    {
+                        HoverBrake();
+                    }
+                }
                 else
-                    Fly(extension);
+                {
+                    if (extension < minExtension)
+                        HoverBrake();
+                    else if (rightWristTransform.position.y > headTransform.position.y)
+                        Ascend(extension);
+                    else
+                        Fly(extension);
+                }
             }
             else
             {
@@ -147,23 +185,39 @@ namespace AerialNav.Navigation
             xrOrigin.position += _currentVelocity * Time.deltaTime;
         }
 
-        private void EnforceTerrainFloor()
+        private bool IsContactingTerrain(out Vector3 surfaceNormal)
         {
+            surfaceNormal = Vector3.up;
             Vector3 rayOrigin = headTransform.position + Vector3.up * raycastUpwardOffset;
 
-            if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, raycastMaxDistance, terrainLayer))
-                return;
+            if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit,
+                    raycastUpwardOffset + terrainFloorOffset + 0.5f, terrainLayer,
+                    QueryTriggerInteraction.Ignore))
+                return false;
 
-            float minAllowedY = hit.point.y + terrainFloorOffset;
+            surfaceNormal = hit.normal;
+            return (hit.point.y + terrainFloorOffset) >= headTransform.position.y;
+        }
 
-            if (xrOrigin.position.y < minAllowedY)
+        private void EnforceTerrainFloor()
+        {
+            if (!IsContactingTerrain(out Vector3 surfaceNormal)) return;
+
+            _currentVelocity = Vector3.zero;
+
+            // Ensure the user is never closer than terrainFloorOffset to the surface
+            Vector3 rayOrigin = headTransform.position + Vector3.up * raycastUpwardOffset;
+            if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit,
+                    raycastUpwardOffset + terrainFloorOffset + 0.5f, terrainLayer,
+                    QueryTriggerInteraction.Ignore))
             {
-                Vector3 corrected = xrOrigin.position;
-                corrected.y = minAllowedY;
-                xrOrigin.position = corrected;
-
-                if (_currentVelocity.y < 0f)
-                    _currentVelocity.y = 0f;
+                float minAllowedY = hit.point.y + terrainFloorOffset;
+                if (xrOrigin.position.y < minAllowedY)
+                {
+                    Vector3 corrected = xrOrigin.position;
+                    corrected.y = minAllowedY;
+                    xrOrigin.position = corrected;
+                }
             }
         }
 
