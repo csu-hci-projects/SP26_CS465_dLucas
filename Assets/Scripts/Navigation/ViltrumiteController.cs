@@ -64,6 +64,17 @@ namespace AerialNav.Navigation
             ValidateReferences();
         }
 
+        private Vector3 GetIntendedDirection(float extension)
+        {
+            if (extension < minExtension)
+                return Vector3.zero;
+
+            if (rightWristTransform.position.y > headTransform.position.y)
+                return Vector3.up;
+
+            return rightWristTransform.forward;
+        }
+
         private void Update()
         {
             if (!ReferencesValid()) return;
