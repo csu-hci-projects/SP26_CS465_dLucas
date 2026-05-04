@@ -32,9 +32,9 @@ namespace AerialNav.Gauntlet.Editor
         // ── Course Variation ──────────────────────────────────────────────────
         // Change seed to generate a new course layout; redistribute to lock it in.
         private const int    Seed              = 42;
-        private const double LateralAmplitude  = 0.0050; // degrees lat/lon ≈ 500m
-        private const double VerticalAmplitude = 400.0;  // meters above/below base height
-        private const double MinHeight         = 1800.0; // floor — never below this
+        private const double LateralAmplitude  = 0.0090; // degrees lat/lon ≈ 1000m
+        private const double VerticalAmplitude = 500.0;  // meters above/below base height
+        private const double MinHeight         = 1900.0; // floor — never below this
         private const double MaxHeight         = 2500.0; // ceiling — never above this
 
         [MenuItem("Tools/Gauntlet/Distribute Rings")]

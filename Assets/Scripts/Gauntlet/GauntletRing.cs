@@ -4,15 +4,7 @@ using TMPro;
 
 namespace AerialNav.Gauntlet
 {
-    /// <summary>
-    /// Single gauntlet gate. Owns its torus mesh, billboard label, and plane-crossing detection.
-    ///
-    /// Detection: each frame, projects the camera position onto the ring's plane (normal = transform.up).
-    /// A passage is registered when:
-    ///   (a) the camera is within the ring's world-space radius, and
-    ///   (b) the dot product of (camera - center) with transform.up changes sign.
-    /// Direction-agnostic.
-    /// </summary>
+
     [RequireComponent(typeof(MeshFilter))]
     [RequireComponent(typeof(MeshRenderer))]
     public class GauntletRing : MonoBehaviour
@@ -35,6 +27,7 @@ namespace AerialNav.Gauntlet
         [Header("Label")]
         [SerializeField] private float labelFontSize      = 6f;
         [SerializeField] private float labelForwardOffset = 0.5f;
+        [SerializeField] private Vector3 labelRotationOffset = Vector3.zero;
 
         public event Action<GauntletRing> OnRingPassed;
         public RingState State { get; private set; } = RingState.Passive;
@@ -150,6 +143,7 @@ namespace AerialNav.Gauntlet
             var go = new GameObject($"Label_Gate{Index + 1}");
             go.transform.SetParent(transform, worldPositionStays: false);
             go.transform.localPosition = new Vector3(0f, 0f, labelForwardOffset);
+            go.transform.localRotation = Quaternion.Euler(labelRotationOffset);
             _billboard          = go.transform;
             _label              = go.AddComponent<TextMeshPro>();
             _label.text         = (Index + 1).ToString();
@@ -162,7 +156,11 @@ namespace AerialNav.Gauntlet
 
         private void BillboardToCamera()
         {
-            if (_camera != null) _billboard.rotation = _camera.transform.rotation;
+            if (_camera == null) return;
+
+            Vector3 dirToCamera = _camera.transform.position - _billboard.position;
+            if (dirToCamera.sqrMagnitude > 0.001f)
+                _billboard.rotation = Quaternion.LookRotation(-dirToCamera.normalized, Vector3.up);
         }
 
         private void SetRingColor(Color c)
