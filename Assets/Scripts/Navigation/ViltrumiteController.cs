@@ -4,10 +4,10 @@ namespace AerialNav.Navigation
 {
     // Viltrumite-style flight locomotion. Attach to Locomotion alongside FistDetector.
     // Gesture contract:
-    //   Fist above head (wrist Y > head Y)  -> ascend vertically
-    //   Fist extended forward                -> fly in wrist-forward direction, speed by extension
-    //   Fist at chest (< minExtension)       -> hover brake
-    //   Open hand                            -> decelerate to rest
+    //   Fist above head (wrist Y > head Y) and extended -> ascend, speed scaled by extension
+    //   Fist extended forward                           -> fly in wrist-forward direction, speed by extension
+    //   Fist at chest (< minExtension)                  -> hover brake
+    //   Open hand                                       -> decelerate to rest
     public class ViltrumiteController : MonoBehaviour
     {
         [Header("References")]
@@ -65,19 +65,14 @@ namespace AerialNav.Navigation
 
             if (fistDetector.IsRightFist)
             {
-                bool wristAboveHead = rightWristTransform.position.y > headTransform.position.y;
+                float extension = Vector3.Distance(rightWristTransform.position, headTransform.position);
 
-                if (wristAboveHead)
-                    Ascend();
+                if (extension < minExtension)
+                    HoverBrake();
+                else if (rightWristTransform.position.y > headTransform.position.y)
+                    Ascend(extension);
                 else
-                {
-                    float extension = Vector3.Distance(rightWristTransform.position, headTransform.position);
-
-                    if (extension < minExtension)
-                        HoverBrake();
-                    else
-                        Fly(extension);
-                }
+                    Fly(extension);
             }
             else
             {
@@ -88,15 +83,18 @@ namespace AerialNav.Navigation
             EnforceTerrainFloor();
         }
 
-        // Wrist above head — accelerate straight up at full speed
-        private void Ascend()
+        // Wrist above head and past dead zone — accelerate upward, speed scaled by extension
+        private void Ascend(float extension)
         {
-            Vector3 targetVelocity = Vector3.up * maxSpeed;
+            float extensionNormalized = Mathf.Clamp01(Mathf.InverseLerp(minExtension, maxExtension, extension));
+            float speed = Mathf.Pow(extensionNormalized, 2f) * maxSpeed;
+            Vector3 targetVelocity = Vector3.up * speed;
+
             float alpha = 1f - Mathf.Exp(-Time.deltaTime / accelerationTau);
             _currentVelocity = Vector3.Lerp(_currentVelocity, targetVelocity, alpha);
 
             if (enableDebugLogging)
-                Debug.Log($"{LOG_TAG} [ASCEND] speed={_currentVelocity.magnitude:F1}m/s");
+                Debug.Log($"{LOG_TAG} [ASCEND] speed={_currentVelocity.magnitude:F1}m/s | ext={extension:F2}m | extNorm={extensionNormalized:F2}");
         }
 
         // Fist at chest — active deceleration to hover
