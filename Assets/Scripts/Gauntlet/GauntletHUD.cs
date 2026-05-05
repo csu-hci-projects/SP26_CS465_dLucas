@@ -1,16 +1,10 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using AerialNav.Navigation;
 
 namespace AerialNav.Gauntlet
 {
-    /// <summary>
-    /// World-space HUD anchored via viewport unprojection rather than metric offsets.
-    /// Position is FOV-invariant: the HUD always occupies the same screen fraction
-    /// regardless of Camera.fieldOfView changes (e.g. from LocomotionComfortFilter).
-    ///
-    /// No Screen Space canvas needed — works correctly in XR Multi-Pass rendering.
-    /// </summary>
     public class GauntletHUD : MonoBehaviour
     {
         // ── Inspector ─────────────────────────────────────────────────────────
@@ -20,6 +14,7 @@ namespace AerialNav.Gauntlet
         [SerializeField] private TextMeshProUGUI timerLabel;
         [SerializeField] private TextMeshProUGUI progressLabel;
         [SerializeField] private TextMeshProUGUI missedLabel;
+        [SerializeField] private TextMeshProUGUI speedLabel;
 
         [Header("Results Panel")]
         [SerializeField] private GameObject      resultsPanel;
@@ -35,16 +30,12 @@ namespace AerialNav.Gauntlet
         [SerializeField] private float resultsExpandDuration = 0.35f;
         [SerializeField] private float missedDisplayDuration = 2.5f;
 
-        [Header("Camera Tracking — Viewport Anchoring")]
-        [Tooltip("Horizontal viewport fraction [0,1] for HUD anchor. 0 = left, 1 = right.")]
-        [SerializeField] [Range(0f, 1f)] private float viewportX = 0.92f;
-
-        [Tooltip("Vertical viewport fraction [0,1] for HUD anchor. 0 = bottom, 1 = top.")]
-        [SerializeField] [Range(0f, 1f)] private float viewportY = 0.88f;
-
-        [Tooltip("How far in front of the camera the HUD sits (meters). " +
-                 "Increasing this scales the HUD further from camera center in world space.")]
+        [Header("Camera Parenting")]
+        [Tooltip("How far in front of the camera the HUD sits (meters).")]
         [SerializeField] private float forwardDistance = 2.0f;
+
+        [Header("Speed")]
+        [SerializeField] private ViltrumiteController viltrumiteController;
 
         // ── Runtime ───────────────────────────────────────────────────────────
         private bool      _racing;
@@ -66,46 +57,24 @@ namespace AerialNav.Gauntlet
             _camera = Camera.main;
 
             if (_camera == null)
+            {
                 Debug.LogWarning("[GauntletHUD] No main camera found at Start.");
+                return;
+            }
+
+            transform.SetParent(_camera.transform, worldPositionStays: false);
+            transform.localPosition = new Vector3(.6f, .3f, forwardDistance);
+            transform.localRotation = Quaternion.identity;
         }
 
         private void Update()
         {
             if (_racing && timerLabel != null)
                 timerLabel.text = FormatTime(Time.time - _raceStart);
+
+            if (speedLabel != null && viltrumiteController != null)
+                speedLabel.text = $"{viltrumiteController.SpeedMetersPerSecond * 2.237f:F0} mph";
         }
-
-        private void LateUpdate()
-        {
-            TrackCamera();
-        }
-
-        // ── Camera Tracking ───────────────────────────────────────────────────
-        /// <summary>
-        /// Anchors the HUD at a fixed viewport fraction by unprojecting through the camera.
-        /// ViewportToWorldPoint accounts for fieldOfView internally, making this
-        /// FOV-invariant. The HUD occupies the same screen position regardless of
-        /// FOV changes applied by LocomotionComfortFilter.
-        /// </summary>
-        private void TrackCamera()
-        {
-            if (_camera == null)
-            {
-                _camera = Camera.main;
-                if (_camera == null) return;
-            }
-
-            // Unproject viewport coordinate at forwardDistance depth.
-            // ViewportToWorldPoint(x, y, z): x/y in [0,1] viewport space, z = depth in meters.
-            Vector3 viewportPoint = new Vector3(viewportX, viewportY, forwardDistance);
-            Vector3 targetPosition = _camera.ViewportToWorldPoint(viewportPoint);
-
-            // Match camera rotation so the canvas faces the user.
-            Quaternion targetRotation = _camera.transform.rotation;
-
-            transform.position = targetPosition;
-            transform.rotation = targetRotation;
-            }
 
         // ── Public API ────────────────────────────────────────────────────────
         public void OnRaceStarted(string name, int totalGates)
@@ -151,7 +120,9 @@ namespace AerialNav.Gauntlet
                 if (missedLabel != null) missedLabel.gameObject.SetActive(false);
             }
 
-            if (timerLabel        != null) timerLabel.text        = FormatTime(totalSeconds);
+            // Hide racing panel before showing results to prevent overlap.
+            SetPanelActive(racingPanel, false);
+
             if (resultsTitleLabel != null) resultsTitleLabel.text = "Finished!";
             if (resultsTotalLabel != null) resultsTotalLabel.text = $"Total  {FormatTime(totalSeconds)}";
 

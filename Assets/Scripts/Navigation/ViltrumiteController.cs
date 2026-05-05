@@ -59,6 +59,8 @@ namespace AerialNav.Navigation
         private Vector3 _currentVelocity = Vector3.zero;
         private const string LOG_TAG = "[ViltrumiteController]";
 
+        public float SpeedMetersPerSecond => _currentVelocity.magnitude;
+
         private void Start()
         {
             ValidateReferences();
