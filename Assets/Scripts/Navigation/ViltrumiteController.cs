@@ -30,7 +30,7 @@ namespace AerialNav.Navigation
         [Header("Deceleration")]
         // Lerp coefficient per second toward zero when braking/open-hand.
         // Higher = faster stop. 5 = ~95% decelerated in ~0.6s.
-        [SerializeField] private float decelerationRate = 5f;
+        [SerializeField] private float decelerationRate = 2f;
 
         [Header("Terrain Safety")]
         [SerializeField] private float terrainFloorOffset  = 2f;
