@@ -29,10 +29,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _HorizontalSquash: 0.9
     - _Intensity: 0
-    - _MinBrightness: 0.2
+    - _MinBrightness: 0
     - _Roundness: 0.85
-    - _Softness: 0.8
+    - _Softness: 0.45
+    - _TempleShift: 0.25
+    - _TunnelMargin: 0
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

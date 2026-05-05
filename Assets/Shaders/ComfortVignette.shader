@@ -5,7 +5,8 @@ Shader "AerialNav/ComfortVignette"
         _MainTex          ("Camera Texture",      2D)             = "white" {}
         _Intensity        ("Vignette Intensity",  Range(0, 1))    = 0
         _Softness         ("Vignette Softness",   Range(0.01, 1)) = 0.45
-        _MinBrightness    ("Edge Min Brightness", Range(0, 1))    = 0.20
+        _MinBrightness    ("Edge Min Brightness", Range(0, 1))    = 0.0
+        _TunnelMargin     ("Tunnel Margin",       Range(0, 0.25)) = 0
 
         [Space]
         [Header(Per Eye Temporal Bias)]
@@ -30,6 +31,7 @@ Shader "AerialNav/ComfortVignette"
             float     _Intensity;
             float     _Softness;
             float     _MinBrightness;
+            float     _TunnelMargin;
             float     _TempleShift;
             float     _HorizontalSquash;
 
@@ -56,33 +58,32 @@ Shader "AerialNav/ComfortVignette"
             fixed4 frag(v2f i) : SV_Target
             {
                 fixed4 col = tex2D(_MainTex, i.uv);
-
-                // Remap UVs to [-1, 1] centered.
                 float2 uv = i.uv * 2.0 - 1.0;
 
-                // Determine temple direction per eye.
-                // Left eye (0): temple is on the left  -> shift center left  (negative X).
-                // Right eye (1): temple is on the right -> shift center right (positive X).
-                // This pushes vignette falloff away from the nasal (inner) field
-                // so binocular overlap zone receives minimal darkening.
-                float  eyeSign = unity_StereoEyeIndex == 0 ? -1.0 : 1.0;
-                float2 center  = float2(eyeSign * _TempleShift, 0.0);
+                // Left eye (0): center shifts right (toward nose). Temporal is left (-x).
+                // Right eye (1): center shifts left (toward nose). Temporal is right (+x).
+                float eyeSign = unity_StereoEyeIndex == 0 ? 1.0 : -1.0;
+                
+                // Shift the clear center towards the nose.
+                float2 center = float2(eyeSign * _TempleShift, 0.0);
+                float2 d = uv - center;
 
-                // Offset UV from the per-eye shifted center.
-                float2 offset  = uv - center;
+                // Elliptical distance calculation.
+                // We use length() on the squashed vector to get a radial-like gradient.
+                float dist = length(float2(d.x * _HorizontalSquash, d.y));
 
-                // Squash horizontal axis to produce an elliptical falloff.
-                // Lower _HorizontalSquash = wider horizontal = nasal edge pushed further out.
-                float2 ellipse = float2(offset.x * _HorizontalSquash, offset.y);
-                float  dist    = length(ellipse);
+                // Wide gradient mapping.
+                // As _Intensity (speed) increases, we shrink the clear radius.
+                // At _Intensity = 1, fade starts at 0.4 and reaches full black at 1.0.
+                float inner = lerp(1.5, 0.4, _Intensity);
+                float outer = lerp(2.0, 1.0, _Intensity);
 
-                // Smoothstep vignette mask: 1 at center, 0 at edges.
-                float inner = 1.0 - _Intensity;
-                float outer = inner + _Softness * (1.0 - _Intensity);
-                float mask  = 1.0 - smoothstep(inner, outer, dist);
+                float vignette = smoothstep(inner, outer, dist);
+                float mask = 1.0 - vignette;
 
-                // Floor: no region ever goes fully black.
-                mask = max(mask, _MinBrightness);
+                // Apply MinBrightness floor (0 for 100% black at edges).
+                float floor = _MinBrightness * _Intensity;
+                mask = max(mask, floor);
 
                 col.rgb *= mask;
                 return col;
