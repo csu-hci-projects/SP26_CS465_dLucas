@@ -19,10 +19,7 @@ EditorBuildSettings:
     guid: b2827ceb712785f40b73dc7902c11506
   - enabled: 1
     path: Assets/Scenes/Viltrum Experiment.unity
-    guid: a6dc608fcc992ac498afda31aa91d436
-  - enabled: 0
-    path: Assets/Scenes/PinchToMove Experiment.unity
-    guid: e6bd075362f7dbe4eae3a6c952926dd2
+    guid: 274889b89ab8666459037fa3d7aadcdb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1fb18327f8be043809a7d495c22bca3c, type: 2}
