@@ -66,11 +66,11 @@ namespace AerialNav.Navigation
         [Header("Chain Multiplier")]
         [Tooltip("Maximum elapsed time (seconds) between stroke end and next stroke onset " +
                  "for the chain to remain active. Exceeding this resets multiplier to 1.0.")]
-        [SerializeField] private float chainWindowSeconds = 5f;
+        [SerializeField] private float chainWindowSeconds = 2.5f;
 
         [Tooltip("Per-stroke multiplicative growth factor applied within the chain window. " +
                  "Must be above 1.0. At 1.5, four strokes reaches ~5x.")]
-        [SerializeField] private float chainMultiplierGrowthFactor = 1.5f;
+        [SerializeField] private float chainMultiplierGrowthFactor = 3f;
 
         [Tooltip("Upper bound on the chain multiplier. " +
                  "Increase to allow higher top-end chained speed; decrease to cap it sooner.")]
