@@ -37,17 +37,14 @@ namespace AerialNav.Gauntlet
 
         [Header("Camera Tracking — Viewport Anchoring")]
         [Tooltip("Horizontal viewport fraction [0,1] for HUD anchor. 0 = left, 1 = right.")]
-        [SerializeField] [Range(0f, 1f)] private float viewportX = 0.82f;
+        [SerializeField] [Range(0f, 1f)] private float viewportX = 0.92f;
 
         [Tooltip("Vertical viewport fraction [0,1] for HUD anchor. 0 = bottom, 1 = top.")]
-        [SerializeField] [Range(0f, 1f)] private float viewportY = 0.78f;
+        [SerializeField] [Range(0f, 1f)] private float viewportY = 0.88f;
 
         [Tooltip("How far in front of the camera the HUD sits (meters). " +
                  "Increasing this scales the HUD further from camera center in world space.")]
         [SerializeField] private float forwardDistance = 2.0f;
-
-        [Tooltip("Smoothing speed for HUD position/rotation tracking. Higher = snappier.")]
-        [SerializeField] private float trackingSpeed = 8f;
 
         // ── Runtime ───────────────────────────────────────────────────────────
         private bool      _racing;
@@ -69,14 +66,17 @@ namespace AerialNav.Gauntlet
             _camera = Camera.main;
 
             if (_camera == null)
-                Debug.LogError("[GauntletHUD] No main camera found.");
+                Debug.LogWarning("[GauntletHUD] No main camera found at Start.");
         }
 
         private void Update()
         {
             if (_racing && timerLabel != null)
                 timerLabel.text = FormatTime(Time.time - _raceStart);
+        }
 
+        private void LateUpdate()
+        {
             TrackCamera();
         }
 
@@ -89,7 +89,11 @@ namespace AerialNav.Gauntlet
         /// </summary>
         private void TrackCamera()
         {
-            if (_camera == null) return;
+            if (_camera == null)
+            {
+                _camera = Camera.main;
+                if (_camera == null) return;
+            }
 
             // Unproject viewport coordinate at forwardDistance depth.
             // ViewportToWorldPoint(x, y, z): x/y in [0,1] viewport space, z = depth in meters.
@@ -99,12 +103,9 @@ namespace AerialNav.Gauntlet
             // Match camera rotation so the canvas faces the user.
             Quaternion targetRotation = _camera.transform.rotation;
 
-            transform.position = Vector3.Lerp(
-                transform.position, targetPosition, Time.deltaTime * trackingSpeed);
-
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation, targetRotation, Time.deltaTime * trackingSpeed);
-        }
+            transform.position = targetPosition;
+            transform.rotation = targetRotation;
+            }
 
         // ── Public API ────────────────────────────────────────────────────────
         public void OnRaceStarted(string name, int totalGates)
