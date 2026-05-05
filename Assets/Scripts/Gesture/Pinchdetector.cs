@@ -18,10 +18,10 @@ namespace AerialNav.Gesture
 
         [Header("Detection Settings")]
         [Tooltip("Strength threshold for pinch onset.")]
-        [SerializeField] [Range(0f, 1f)] private float pinchOnsetThreshold = 0.8f;
+        [SerializeField] [Range(0f, 1f)] private float pinchOnsetThreshold = 0.7f;
 
         [Tooltip("Strength threshold for pinch release. Gap prevents chatter.")]
-        [SerializeField] [Range(0f, 1f)] private float pinchReleaseThreshold = 0.5f;
+        [SerializeField] [Range(0f, 1f)] private float pinchReleaseThreshold = 0.4f;
 
         [Header("Velocity Sampling")]
         [Tooltip("Frame window for onset velocity estimation.")]
