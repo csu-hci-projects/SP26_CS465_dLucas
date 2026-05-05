@@ -36,6 +36,7 @@ namespace AerialNav.Gauntlet
 
         [Header("Speed")]
         [SerializeField] private ViltrumiteController viltrumiteController;
+        [SerializeField] private PinchToMoveController pinchToMoveController;
 
         // ── Runtime ───────────────────────────────────────────────────────────
         private bool      _racing;
@@ -72,8 +73,16 @@ namespace AerialNav.Gauntlet
             if (_racing && timerLabel != null)
                 timerLabel.text = FormatTime(Time.time - _raceStart);
 
-            if (speedLabel != null && viltrumiteController != null)
-                speedLabel.text = $"{viltrumiteController.SpeedMetersPerSecond * 2.237f:F0} mph";
+            if (speedLabel != null)
+            {
+                float speed = 0f;
+                if (viltrumiteController != null)
+                    speed = viltrumiteController.SpeedMetersPerSecond;
+                else if (pinchToMoveController != null)
+                    speed = pinchToMoveController.SpeedMetersPerSecond;
+
+                speedLabel.text = $"{speed * 2.237f:F0} mph";
+            }
         }
 
         // ── Public API ────────────────────────────────────────────────────────

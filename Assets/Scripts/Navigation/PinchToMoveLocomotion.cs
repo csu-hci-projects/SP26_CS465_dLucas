@@ -28,7 +28,7 @@ namespace AerialNav.Navigation
     {
 
         // Inspector
-
+        public float SpeedMetersPerSecond => _currentVelocity.magnitude;
 
         [Header("References")]
         [SerializeField] private PinchDetector pinchDetector;
