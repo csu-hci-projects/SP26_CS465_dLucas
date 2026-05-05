@@ -35,7 +35,7 @@ namespace AerialNav.Navigation
 
         [Header("Cinematic Motion")]
         [Tooltip("Acceleration time constant (s). Higher = weightier ramp-up.")]
-        [SerializeField] private float accelerationTau = 4f;
+        [SerializeField] private float accelerationTau = 100f;
 
         [Tooltip("Deceleration lerp coefficient. Lower = longer coast.")]
         [SerializeField] private float decelerationRate = 3f;
