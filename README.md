@@ -1,14 +1,14 @@
 # CS 465 Capstone: Gesture-Driven Locomotion in World-Scale VR Environments
-**v1.2.0**
+**v1.3.0**
 
 ## Introduction
 
 **Course:** CS 465: Multimodal Interaction for 3D User Interfaces (Spring 2026)
 **Instructor:** Dr. Francisco R. Ortega
 **Student:** Devin Lucas
-**Last Updated:** April 27, 2026
+**Last Updated:** May 8, 2026
 
-This repository contains the source code and documentation for a capstone research project investigating gesture-driven locomotion techniques within world-scale virtual reality environments. The project leverages Cesium for Unity to stream Google Photorealistic 3D Tiles, reconstructing Fort Collins, Colorado as a photogrammetric testbed for locomotion experimentation. Two locomotion paradigms are implemented — "Viltrumite" flight (inspired by the aerial mechanics depicted in the *Invincible* comic and television series) and stroke-based pinch locomotion (PinchToMove, complete through Phase 2.5) — with one or more additional methods planned to facilitate comparative analysis of intuitiveness, user comfort, and navigational efficacy across modalities. A bird-flight flapping concept was evaluated and dropped; the remaining locomotion method or methods are pending selection. Viltrumite flight is the primary implementation and is under active refinement.
+This repository contains the source code and documentation for a capstone research project investigating gesture-driven locomotion techniques within world-scale virtual reality environments. The project leverages Cesium for Unity to stream Google Photorealistic 3D Tiles, reconstructing Fort Collins, Colorado as a photogrammetric testbed for locomotion experimentation. Two locomotion paradigms are implemented: "Viltrumite" flight (inspired by the aerial mechanics depicted in the *Invincible* comic and television series) and stroke-based pinch locomotion (PinchToMove, complete through Phase 2.5). A bird-flight flapping concept was evaluated and dropped; a fourth locomotion method was not implemented within the project timeline. Each locomotion method has a corresponding Experiment scene that layers a Gauntlet race system on top of the base locomotion — a series of georeferenced rings spanning the CSU-to-CU corridor that the user flies through in sequence, with timing and progress tracked by a head-mounted HUD.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ This repository contains the source code and documentation for a capstone resear
 
 | Component | Specification |
 |-----------|---------------|
-| VR Headset | Meta Quest 2 (powered on, Developer Mode enabled) |
+| VR Headset | Meta Quest 3 (powered on, Developer Mode enabled) |
 | Development Machine | Windows 10 (version 1903 or later) or Windows 11 |
 | Link Cable | USB-C to USB-C or USB-C to USB-A, USB 3.0 recommended |
 
@@ -54,12 +54,12 @@ This repository contains the source code and documentation for a capstone resear
 
 ### Running Scenes via PC Link (Required)
 
-> **Important:** Building and running these scenes directly on the Meta Quest 2 as a standalone Android application will result in severe performance degradation due to the computational demands of real-time 3D tile streaming. Standalone deployment is expressly disadvised. All scenes must be run via Meta Horizon PC Link, which renders on PC hardware while retaining Quest 2 I/O (head tracking, hand tracking, display).
+> **Important:** Building and running these scenes directly on the Meta Quest 3 as a standalone Android application will result in severe performance degradation due to the computational demands of real-time 3D tile streaming. Standalone deployment is expressly disadvised. All scenes must be run via Meta Horizon PC Link, which renders on PC hardware while retaining Quest 3 I/O (head tracking, hand tracking, display).
 
 #### 1. Initiate Link
 
 1. Open **Meta Horizon Link** on the PC.
-2. Connect the Quest 2 to the PC via the Link cable.
+2. Connect the Quest 3 to the PC via the Link cable.
 3. Don the headset and accept the Link prompt, or navigate to **Settings > System > Quest Link** from inside the headset and toggle it on.
 4. Confirm you are in the grey grid Link home environment.
 
@@ -91,8 +91,9 @@ This repository contains the source code and documentation for a capstone resear
 #### 5. Launch
 
 1. Close all Project Settings windows.
-2. Press **Play** in the Unity Editor.
-3. The scene will render in the headset, driven by PC hardware.
+2. Open either `Viltrum Experiment.unity` or `PinchToMove Experiment.unity` from the `Assets/Scenes/` directory. These are the primary scenes for comparative evaluation; each layers the Gauntlet race system on top of its respective locomotion method.
+3. Press **Play** in the Unity Editor.
+4. The scene will render in the headset, driven by PC hardware.
 
 ## Related Links
 
