@@ -116,6 +116,7 @@ This `README.md` is intentionally concise. Detailed documentation is separated i
 - [Checkpoint 1 Code Discussion and Project Demonstration](https://youtu.be/YAuNIUb0uPI)
 - [Checkpoint 2 Demonstration](https://youtu.be/DDaFD9ownrk)
 - [Overleaf](https://www.overleaf.com/read/kcccfsqhmnkw#d56e0b)
+- [Capstone High Level Overview](https://youtu.be/9kr6QqYKPrc)
 
 ## References
 
