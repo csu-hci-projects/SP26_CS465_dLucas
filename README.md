@@ -92,7 +92,7 @@ This `README.md` is intentionally concise. Detailed documentation is separated i
 #### 3. Launch
 
 1. Close Project Settings.
-2. Open the desired scene.
+2. Open `Viltrum Experiment.unity` or `PinchToMove Experiment.unity` from `Assets/Scenes/`. These are the primary experiment scenes; each layers the Gauntlet ring course on top of its respective locomotion method.
 3. Press **Play** in the Unity Editor.
 4. The experience should render in-headset while running on PC hardware.
 
